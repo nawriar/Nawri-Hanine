@@ -1,0 +1,500 @@
+/* لوحة الألوان النهارية (الوردي المغبر الغامق) */
+:root {
+    --mauve-main: #B8868B;
+    --mauve-deep: #966368;
+    --mauve-soft: #DFC7C9;
+    --bg-gradient: linear-gradient(145deg, #F3E8E9 0%, #EAD8DA 55%, #E3CCCE 100%);
+    --box-bg: #F3E8E9;
+    --text-primary: #3D282A;
+    --text-secondary: #6E4F52;
+    --card-bg: rgba(255, 250, 250, 0.86);
+    --card-border: #DFC7C9;
+    --shadow-soft: 0 12px 30px rgba(150, 99, 104, 0.1);
+    --btn-text: #FFFFFF;
+    --secret-bg: linear-gradient(135deg, #B8868B 0%, #CFA5A9 50%, #966368 100%);
+    --lock-card: rgba(255, 248, 249, 0.88);
+    --lock-border: rgba(255, 255, 255, 0.9);
+}
+
+/* لوحة الألوان الليلية (باستيل وردي-موف هادئ ومريح للعين في الظلام) */
+body.dark-mode {
+    --mauve-main: #8F6A72;
+    --mauve-deep: #D8B4BC;
+    --mauve-soft: #433238;
+    --bg-gradient: linear-gradient(145deg, #191418 0%, #221A20 55%, #171216 100%);
+    --box-bg: #251C22;
+    --text-primary: #E8D9DD;
+    --text-secondary: #B8A2A8;
+    --card-bg: rgba(34, 26, 32, 0.88);
+    --card-border: rgba(216, 180, 188, 0.22);
+    --shadow-soft: 0 12px 30px rgba(0, 0, 0, 0.35);
+    --btn-text: #F7EFF1;
+    --secret-bg: linear-gradient(135deg, #35252C 0%, #4A333D 50%, #291D23 100%);
+    --lock-card: rgba(29, 22, 27, 0.88);
+    --lock-border: rgba(216, 180, 188, 0.25);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background: var(--bg-gradient);
+    color: var(--text-primary);
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.7;
+    transition: background 0.35s ease, color 0.35s ease;
+}
+
+button,
+a,
+div,
+span {
+    outline: none !important;
+    -webkit-tap-highlight-color: transparent !important;
+}
+
+/* زر الوضع الليلي في الأعلى على جهة اليسار */
+.theme-control {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--mauve-main);
+    color: var(--text-primary);
+    padding: 10px 16px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(150, 99, 104, 0.15);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-control:hover {
+    background: var(--mauve-main);
+    color: var(--btn-text);
+    transform: translateY(-2px);
+}
+
+.theme-control:active {
+    transform: scale(0.97);
+}
+
+/* زر الموسيقى في الأعلى على جهة اليمين */
+.music-control {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: var(--card-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1.5px solid var(--mauve-main);
+    color: var(--text-primary);
+    padding: 10px 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(150, 99, 104, 0.15);
+    transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+}
+
+.music-control:hover {
+    background: var(--mauve-main);
+    color: var(--btn-text);
+    transform: translateY(-2px);
+}
+
+.music-control:active {
+    transform: scale(0.97);
+}
+
+.music-control.playing .music-icon {
+    animation: pulse 1.5s infinite;
+    color: var(--mauve-deep);
+}
+
+.music-control.playing:hover .music-icon,
+.music-control.playing:active .music-icon {
+    color: var(--btn-text);
+}
+
+/* الواجهة الرئيسية والعنوان */
+.hero-section {
+    min-height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 75px 20px 30px;
+}
+
+.main-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 4.4rem);
+    font-weight: 700;
+    letter-spacing: 5px;
+    color: var(--mauve-deep);
+    margin-bottom: 24px;
+    text-shadow: 0 2px 10px rgba(184, 134, 139, 0.15);
+}
+
+.subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    color: var(--text-secondary);
+    letter-spacing: 2px;
+    font-weight: 500;
+}
+
+.divider {
+    width: 70px;
+    height: 2px;
+    background-color: var(--mauve-main);
+    margin: 30px auto 0;
+    border-radius: 2px;
+}
+
+/* الحاوية الرئيسية */
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+    display: flex;
+    flex-direction: column;
+    gap: 55px;
+}
+
+/* قسم العداد */
+.counter-section {
+    text-align: center;
+    background: var(--card-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    padding: 40px 25px;
+    border-radius: 24px;
+    border: 1.5px solid var(--card-border);
+    box-shadow: var(--shadow-soft);
+}
+
+.section-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--mauve-deep);
+    margin-bottom: 6px;
+}
+
+.start-date {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+.timer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.time-box {
+    background: var(--box-bg);
+    padding: 20px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--mauve-main);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.time-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
+    font-weight: 700;
+    color: var(--mauve-deep);
+    line-height: 1.1;
+}
+
+.time-text {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+/* قسم الرسالة والفقرة */
+.message-card {
+    background: var(--card-bg);
+    padding: 45px 35px;
+    border-radius: 24px;
+    border: 1.5px solid var(--card-border);
+    text-align: center;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+}
+
+.quote-mark {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.2rem;
+    color: var(--mauve-main);
+    line-height: 0.5;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.quote-mark.closing {
+    margin-top: 20px;
+    margin-bottom: 0;
+}
+
+.love-text {
+    font-size: 1.05rem;
+    color: var(--text-primary);
+    max-width: 620px;
+    margin: 0 auto;
+    font-weight: 400;
+    line-height: 1.9;
+}
+
+/* مستطيل الصور السرية المشفرة */
+.secret-gallery-section {
+    text-align: center;
+}
+
+.secret-gallery-section .section-label {
+    margin-bottom: 20px;
+}
+
+.secret-frame {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    height: 320px;
+    margin: 0 auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 2px solid var(--mauve-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--secret-bg);
+    box-shadow: 0 15px 35px rgba(150, 99, 104, 0.18);
+    cursor: pointer;
+    transition: transform 0.25s ease;
+}
+
+.secret-frame:hover {
+    transform: scale(1.01);
+}
+
+.secret-frame:active {
+    transform: scale(0.99);
+}
+
+.blur-layer {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 40%, rgba(255, 240, 242, 0.22), transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(61, 40, 42, 0.22), transparent 60%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.lock-content {
+    position: relative;
+    z-index: 2;
+    padding: 25px;
+    background: var(--lock-card);
+    backdrop-filter: blur(10px);
+    border-radius: 18px;
+    border: 1px solid var(--lock-border);
+    max-width: 85%;
+}
+
+.lock-icon {
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.lock-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.45rem;
+    font-weight: 700;
+    color: var(--mauve-deep);
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+}
+
+.lock-content p {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 6px 16px;
+    background: var(--mauve-main);
+    color: var(--btn-text);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    border-radius: 50px;
+}
+
+/* قسم أزرار التواصل على إنستغرام */
+.social-section {
+    text-align: center;
+    background: var(--card-bg);
+    padding: 35px 25px;
+    border-radius: 24px;
+    border: 1.5px solid var(--card-border);
+    box-shadow: var(--shadow-soft);
+}
+
+.social-subtitle {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+}
+
+.social-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.insta-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 185px;
+    padding: 13px 28px;
+    background: var(--mauve-main);
+    color: var(--btn-text);
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    letter-spacing: 1px;
+    border: 1.5px solid var(--mauve-main);
+    box-shadow: 0 6px 18px rgba(184, 134, 139, 0.25);
+    transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.insta-btn:hover {
+    background: var(--mauve-deep);
+    border-color: var(--mauve-deep);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(150, 99, 104, 0.35);
+}
+
+.insta-btn:active {
+    transform: scale(0.97);
+}
+
+.insta-dot {
+    font-weight: 700;
+    font-size: 1rem;
+    line-height: 1;
+}
+
+/* التذييل */
+.footer {
+    text-align: center;
+    padding: 30px 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    color: var(--text-secondary);
+}
+
+/* تأثيرات الحركة */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 1s ease forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* التجاوب الكامل مع الهواتف الصغيرة */
+@media (max-width: 600px) {
+    .theme-control {
+        top: 15px;
+        left: 15px;
+        padding: 8px 13px;
+        font-size: 0.76rem;
+    }
+    .music-control {
+        top: 15px;
+        right: 15px;
+        padding: 8px 13px;
+        font-size: 0.76rem;
+    }
+    .hero-section {
+        min-height: 50vh;
+        padding-top: 80px;
+    }
+    .main-title {
+        letter-spacing: 3px;
+    }
+    .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .message-card {
+        padding: 35px 20px;
+    }
+    .secret-frame {
+        height: 270px;
+    }
+    .insta-btn {
+        width: 100%;
+        max-width: 260px;
+    }
+}
